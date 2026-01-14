@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iOS Web Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="header-icons">
+        <span class="icon" onclick="toggleHistory()">🕒</span>
+        <span class="icon">🔢</span>
+      </div>
+
+      <div class="display-container">
+        <div id="equation-display" class="equation"></div>
+        <div id="main-display" class="main-num">0</div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn gray" onclick="deleteLast()">⌫</button>
+        <button class="btn gray" onclick="clearAll()">AC</button>
+        <button class="btn gray" onclick="appendOperator('%')">%</button>
+        <button class="btn orange" onclick="appendOperator('/')">÷</button>
+
+        <button class="btn dark-gray" onclick="appendNumber('7')">7</button>
+        <button class="btn dark-gray" onclick="appendNumber('8')">8</button>
+        <button class="btn dark-gray" onclick="appendNumber('9')">9</button>
+        <button class="btn orange" onclick="appendOperator('*')">×</button>
+
+        <button class="btn dark-gray" onclick="appendNumber('4')">4</button>
+        <button class="btn dark-gray" onclick="appendNumber('5')">5</button>
+        <button class="btn dark-gray" onclick="appendNumber('6')">6</button>
+        <button class="btn orange" onclick="appendOperator('-')">−</button>
+
+        <button class="btn dark-gray" onclick="appendNumber('1')">1</button>
+        <button class="btn dark-gray" onclick="appendNumber('2')">2</button>
+        <button class="btn dark-gray" onclick="appendNumber('3')">3</button>
+        <button class="btn orange" onclick="appendOperator('+')">+</button>
+
+        <button class="btn dark-gray" onclick="toggleSign()">+/-</button>
+        <button class="btn dark-gray" onclick="appendNumber('0')">0</button>
+        <button class="btn dark-gray" onclick="appendNumber('.')">.</button>
+        <button class="btn orange" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <div id="history-sidebar" class="history-sidebar">
+      <div class="history-header">
+        <button id="edit-btn" onclick="toggleEditMode()">Edit</button>
+        <span>History</span>
+        <button onclick="toggleHistory()" class="close-btn">✕</button>
+      </div>
+
+      <div id="history-list"></div>
+
+      <div id="history-footer" class="history-footer">
+        <div class="select-all-btn" onclick="selectAll()">
+          <div id="select-all-icon" class="circle-check"></div>
+        </div>
+        <button
+          id="delete-selected-btn"
+          class="delete-text"
+          onclick="deleteSelected()"
+        >
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
