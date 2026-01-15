@@ -124,3 +124,19 @@ function clearAll() {
   isNewCalc = false;
   updateUI();
 }
+
+// Fix for iOS Safari double-tap to zoom
+let lastTouchEnd = 0;
+document.addEventListener(
+  "touchend",
+  function (event) {
+    const now = new Date().getTime();
+    if (now - lastTouchEnd <= 300) {
+      event.preventDefault(); // Prevents the zoom
+      // Manually trigger click so the button still works
+      event.target.click();
+    }
+    lastTouchEnd = now;
+  },
+  false
+);
